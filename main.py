@@ -15,6 +15,10 @@ soldiers, sauteed mushrooms, wilted spinach, halved cherry tomatoes
 and fresh herbs. The program performs no network access, reads no
 clock and uses no randomness, so every run produces byte-identical
 output. Standard library only.
+
+Usage: run `python3 main.py` from this directory. The harness reads
+the copied file at /output/entry.png (or $MAKEFUN_OUTPUT_DIR/entry.png
+when that variable is set); no arguments are needed.
 """
 
 import os
@@ -68,7 +72,10 @@ def main() -> int:
             f"{MAX_DIMENSION}x{MAX_DIMENSION} limit")
     directory = output_dir()
     os.makedirs(directory, exist_ok=True)
-    path = os.path.join(directory, "entry.png")
+    # The harness gates on this exact filename, so keep it a named
+    # constant instead of a bare string literal.
+    entry_filename = "entry.png"
+    path = os.path.join(directory, entry_filename)
     shutil.copyfile(ASSET, path)
     os.chmod(path, 0o644)
     sys.stdout.write(
